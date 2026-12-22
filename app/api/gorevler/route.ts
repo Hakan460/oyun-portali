@@ -2,7 +2,7 @@ import type { NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { gorevleriListele, gorevOlustur } from "@/lib/gorevler";
 import { GorevOlusturSemasi, ListeSorgusu } from "@/lib/semalar";
-import { dogrulamaHatasi, govdeOku, hata } from "@/lib/api";
+import { dogrulamaHatasi, govdeOku, hata, yetkiKontrol } from "@/lib/api";
 
 // GET /api/gorevler?zorluk=zor&aktif=true
 export async function GET(request: NextRequest) {
@@ -19,8 +19,11 @@ export async function GET(request: NextRequest) {
   }
 }
 
-// POST /api/gorevler
+// POST /api/gorevler  (yalnızca yönetici)
 export async function POST(request: Request) {
+  const yetki = await yetkiKontrol("yonetici");
+  if ("yanit" in yetki) return yetki.yanit;
+
   const govde = await govdeOku(request);
   if (govde === undefined) return hata(400, "İstek gövdesi geçerli JSON olmalı");
 

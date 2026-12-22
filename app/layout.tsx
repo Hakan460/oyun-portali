@@ -19,6 +19,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/">Ana Sayfa</Link>
               <Link href="/oyunlar">Oyunlar</Link>
               <Link href="/gorevler">Görevler</Link>
+              <Link href="/profil">Profil</Link>
+              <Link href="/giris">Giriş</Link>
               <Link href="/hakkinda">Hakkında</Link>
               <TemaButonu />
             </div>

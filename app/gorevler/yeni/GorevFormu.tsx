@@ -63,6 +63,8 @@ export default function GorevFormu() {
         <input name="aktif" type="checkbox" defaultChecked /> Aktif
       </label>
 
+      {durum.mesaj && <p className="text-sm text-red-600">{durum.mesaj}</p>}
+
       <button
         disabled={bekliyor}
         className="bg-blue-600 hover:bg-blue-700 text-white p-2 rounded disabled:opacity-50"
